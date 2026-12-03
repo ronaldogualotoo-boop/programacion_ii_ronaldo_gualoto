@@ -10,6 +10,10 @@ class EquipoPrestamos(models.Model):
         'equipo_prestamos.marca',
         string='Marca',
     )
+    etiqueta_id = fields.Many2one(
+        'equipo_prestamos.etiqueta',
+        string='Categoría',
+    )
     value = fields.Integer(string='Valor')
     value2 = fields.Float(
         string='Porcentaje',
@@ -17,6 +21,11 @@ class EquipoPrestamos(models.Model):
         store=True,
     )
     description = fields.Text(string='Descripción')
+    prestamos_ids = fields.One2many(
+        'equipo_prestamos.prestamo',
+        'equipo_id',
+        string='Historial de préstamos',
+    )
 
     @api.depends('value')
     def _compute_value_pc(self):

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipo_prestamos_marca_view_list" model="ir.ui.view">
+        <field name="name">equipo_prestamos.marca.view.list</field>
+        <field name="model">equipo_prestamos.marca</field>
+        <field name="arch" type="xml">
+            <list string="Marcas de equipos">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_marca_view_form" model="ir.ui.view">
+        <field name="name">equipo_prestamos.marca.view.form</field>
+        <field name="model">equipo_prestamos.marca</field>
+        <field name="arch" type="xml">
+            <form string="Marca de equipo">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group string="Equipos de esta marca">
+                        <field name="equipo_ids">
+                            <list>
+                                <field name="name"/>
+                                <field name="value"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_marca_action" model="ir.actions.act_window">
+        <field name="name">Marcas</field>
+        <field name="res_model">equipo_prestamos.marca</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea una marca para asociarla a tus equipos.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="equipo_prestamos_menu_marcas"
+        name="Marcas"
+        parent="equipo_prestamos.menu_root"
+        action="equipo_prestamos_marca_action"
+        sequence="30"/>
+</odoo>
