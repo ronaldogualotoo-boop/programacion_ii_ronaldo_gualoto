@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipo_prestamos_etiqueta_view_list" model="ir.ui.view">
+        <field name="name">equipo_prestamos.etiqueta.view.list</field>
+        <field name="model">equipo_prestamos.etiqueta</field>
+        <field name="arch" type="xml">
+            <list string="Categorías de equipos">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_etiqueta_view_form" model="ir.ui.view">
+        <field name="name">equipo_prestamos.etiqueta.view.form</field>
+        <field name="model">equipo_prestamos.etiqueta</field>
+        <field name="arch" type="xml">
+            <form string="Categoría de equipo">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group string="Descripción">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <group string="Equipos de esta categoría">
+                        <field name="equipo_ids">
+                            <list>
+                                <field name="name"/>
+                                <field name="marca_id"/>
+                                <field name="value"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_etiqueta_action" model="ir.actions.act_window">
+        <field name="name">Categorías</field>
+        <field name="res_model">equipo_prestamos.etiqueta</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea una categoría para organizar tus equipos.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="equipo_prestamos_menu_etiquetas"
+        name="Categorías"
+        parent="equipo_prestamos.menu_root"
+        action="equipo_prestamos_etiqueta_action"
+        sequence="40"/>
+</odoo>
