@@ -66,4 +66,4 @@ class Prestamo(models.Model):
             ):
                 raise ValidationError(
                     'La devolución real no puede ser anterior al préstamo.'
-                )
+                ) 
