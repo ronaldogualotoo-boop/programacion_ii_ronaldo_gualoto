@@ -1,0 +1,54 @@
+<odoo>
+    <record id="boleto_list" model="ir.ui.view">
+        <field name="name">gestion_boletos.boleto.list</field>
+        <field name="model">gestion_boletos.boleto</field>
+        <field name="arch" type="xml">
+            <list string="Boletos">
+                <field name="codigo"/>
+                <field name="pasajero_id"/>
+                <field name="vuelo_id"/>
+                <field name="asiento"/>
+                <field name="clase"/>
+                <field name="precio"/>
+                <field name="fecha_reserva"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="boleto_form" model="ir.ui.view">
+        <field name="name">gestion_boletos.boleto.form</field>
+        <field name="model">gestion_boletos.boleto</field>
+        <field name="arch" type="xml">
+            <form string="Boleto">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                            <field name="pasajero_id"/>
+                            <field name="vuelo_id"/>
+                            <field name="estado"/>
+                        </group>
+                        <group>
+                            <field name="asiento"/>
+                            <field name="clase"/>
+                            <field name="precio"/>
+                            <field name="fecha_reserva"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="boleto_action" model="ir.actions.act_window">
+        <field name="name">Boletos y reservas</field>
+        <field name="res_model">gestion_boletos.boleto</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="boleto_menu"
+        name="Boletos y reservas"
+        action="boleto_action"/>
+</odoo>
