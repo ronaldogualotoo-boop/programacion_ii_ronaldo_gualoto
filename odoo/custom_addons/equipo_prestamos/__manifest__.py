@@ -23,6 +23,7 @@ Permite registrar equipos disponibles para préstamos y consultar su informació
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'data/sequence.xml',
         'views/equipo_views.xml',
         'views/marca_views.xml',
         'views/etiqueta_views.xml',

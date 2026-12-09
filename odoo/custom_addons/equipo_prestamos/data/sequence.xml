@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="sequence_equipo_prestamos_equipo" model="ir.sequence">
+            <field name="name">Código de equipo</field>
+            <field name="code">equipo_prestamos.equipo</field>
+            <field name="prefix">EQP-</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

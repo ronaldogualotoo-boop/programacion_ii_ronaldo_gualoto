@@ -5,7 +5,8 @@
         <field name="model">equipo_prestamos.prestamo</field>
         <field name="arch" type="xml">
             <list string="Préstamos">
-                <field name="equipo_id"/>
+                <field name="equipo_id"
+                       domain="[('estado', '=', 'disponible')]"/>
                 <field name="persona_recibe"/>
                 <field name="fecha_prestamo"/>
                 <field name="fecha_devolucion_prevista"/>
