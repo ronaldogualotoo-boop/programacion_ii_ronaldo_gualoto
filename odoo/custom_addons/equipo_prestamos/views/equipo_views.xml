@@ -5,11 +5,14 @@
         <field name="model">equipo_prestamos.equipo_prestamos</field>
         <field name="arch" type="xml">
             <list string="Equipos">
+                <field name="codigo_equipo"/>
                 <field name="name"/>
                 <field name="marca_id"/>
                 <field name="etiqueta_id"/>
-                <field name="value"/>
-                <field name="value2"/>
+                <field name="estado"
+                       widget="badge"
+                       decoration-success="estado == 'disponible'"
+                       decoration-warning="estado == 'mantenimiento'"/>
             </list>
         </field>
     </record>
@@ -22,9 +25,12 @@
                 <sheet>
                     <group>
                         <group>
+                            <field name="codigo_equipo"/>
                             <field name="name"/>
                             <field name="marca_id"/>
                             <field name="etiqueta_id"/>
+                            <field name="etiqueta_ids" widget="many2many_tags"/>
+                            <field name="estado"/>
                         </group>
                         <group>
                             <field name="value"/>

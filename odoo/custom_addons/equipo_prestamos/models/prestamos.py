@@ -35,14 +35,19 @@ class Prestamo(models.Model):
     @api.constrains('equipo_id', 'estado')
     def _check_unico_prestamo_activo(self):
         for record in self:
-            if record.estado == 'activo' and self.search_count([
-                ('equipo_id', '=', record.equipo_id.id),
-                ('estado', '=', 'activo'),
-                ('id', '!=', record.id),
-            ]):
-                raise ValidationError(
-                    'El equipo ya tiene un préstamo activo.'
-                )
+            if record.estado == 'activo':
+                if record.equipo_id.estado == 'mantenimiento':
+                    raise ValidationError(
+                        'No se puede prestar un equipo en mantenimiento.'
+                    )
+                if self.search_count([
+                    ('equipo_id', '=', record.equipo_id.id),
+                    ('estado', '=', 'activo'),
+                    ('id', '!=', record.id),
+                ]):
+                    raise ValidationError(
+                        'El equipo ya tiene un préstamo activo.'
+                    )
 
     @api.constrains(
         'fecha_prestamo',
