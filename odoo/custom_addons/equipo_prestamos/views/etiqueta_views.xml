@@ -5,6 +5,7 @@
         <field name="model">equipo_prestamos.etiqueta</field>
         <field name="arch" type="xml">
             <list string="Etiquetas de equipos">
+                <field name="codigo"/>
                 <field name="name"/>
             </list>
         </field>
@@ -17,6 +18,7 @@
             <form string="Etiqueta de equipo">
                 <sheet>
                     <group>
+                        <field name="codigo" required="1"/>
                         <field name="name"/>
                     </group>
                     <group string="Descripción">

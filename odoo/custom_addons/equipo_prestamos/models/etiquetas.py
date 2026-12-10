@@ -6,6 +6,7 @@ class Etiqueta(models.Model):
     _description = 'Categoría de equipo'
     _order = 'name'
 
+    codigo = fields.Char(string='Código de etiqueta')
     name = fields.Char(string='Nombre', required=True)
     description = fields.Text(string='Descripción')
     equipo_ids = fields.One2many(
