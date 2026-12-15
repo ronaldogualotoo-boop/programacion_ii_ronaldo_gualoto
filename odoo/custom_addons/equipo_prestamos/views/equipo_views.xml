@@ -5,7 +5,7 @@
         <field name="model">equipo_prestamos.equipo_prestamos</field>
         <field name="arch" type="xml">
             <list string="Equipos">
-                <field name="codigo_equipo"/>
+                <field name="codigo_equipo" required="1"/>
                 <field name="name"/>
                 <field name="marca_id"/>
                 <field name="etiqueta_id"/>
