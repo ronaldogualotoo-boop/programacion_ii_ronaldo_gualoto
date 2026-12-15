@@ -31,6 +31,10 @@ class Prestamo(models.Model):
         default='activo',
     )
     observaciones = fields.Text(string='Observaciones')
+    dias_atraso = fields.Integer(
+        string='Días de atraso',
+        default=0,
+    )
 
     @api.constrains('equipo_id', 'estado')
     def _check_unico_prestamo_activo(self):
@@ -71,4 +75,4 @@ class Prestamo(models.Model):
             ):
                 raise ValidationError(
                     'La devolución real no puede ser anterior al préstamo.'
-                ) 
+                )

@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 
 
 class EquipoPrestamos(models.Model):
@@ -8,7 +8,7 @@ class EquipoPrestamos(models.Model):
 
     codigo_equipo = fields.Char(
         string='Código de equipo',
-        readonly=True,
+        required=True,
         copy=False,
         index=True,
     )
@@ -49,21 +49,6 @@ class EquipoPrestamos(models.Model):
         'equipo_id',
         string='Historial de préstamos',
     )
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            if not vals.get('codigo_equipo'):
-                codigo = self.env['ir.sequence'].next_by_code(
-                    'equipo_prestamos.equipo'
-                )
-                if not codigo:
-                    raise UserError(
-                        'No se encontró la secuencia para generar el código '
-                        'del equipo.'
-                    )
-                vals['codigo_equipo'] = codigo
-        return super().create(vals_list)
 
     def init(self):
         self.env.cr.execute("""

@@ -1,0 +1,5 @@
+./venv/bin/python odoo/odoo-bin -c odoo-dev.conf
+
+
+para catualizar
+python3 odoo/odoo-bin -c odoo-dev.conf -d odoo19_dev -u equipo_prestamos,gestion_pasajeros,gestion_boletos,gestion_vuelos --stop-after-init
